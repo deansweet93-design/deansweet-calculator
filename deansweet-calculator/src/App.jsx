@@ -22,6 +22,8 @@ input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
 @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
 .au { animation: fadeUp 0.4s ease forwards; }
+.hiw-grid { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 600px) { .hiw-grid { grid-template-columns: repeat(4, 1fr); } }
 `;
 
 // ─── DATA: calories (c) + protein grams (p) ─────────────────────────────────
@@ -378,7 +380,7 @@ export default function App() {
           <p style={{ fontSize:17, color:"#aaa", lineHeight:1.6, maxWidth:460, margin:"0 auto 20px" }}>
             You pick the order. The calculator handles the math. No guilt. No guesswork. Just your actual number.
           </p>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:1, background:BORDER, borderRadius:10, overflow:"hidden", margin:"32px 0", textAlign:"left" }}>
+          <div className="hiw-grid" style={{ display:"grid", gap:1, background:BORDER, borderRadius:10, overflow:"hidden", margin:"32px 0", textAlign:"left" }}>
             {[["01","Set your goal","Fat loss, maintain, or build"],["02","Enter your stats","We calculate your daily target"],["03","Build your order","Pick what you'd actually order"],["04","See the breakdown","Cal, protein, what's left."]].map(([n,t,d]) => (
               <div key={n} style={{ background:CARD, padding:"18px 14px" }}>
                 <div style={{ fontFamily:"'Bebas Neue', sans-serif", fontSize:26, color:LIME, lineHeight:1 }}>{n}</div>
