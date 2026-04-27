@@ -346,7 +346,7 @@ export default function App() {
     if (!email || !/\S+@\S+\.\S+/.test(email)) { setEmailErr("Enter a valid email to unlock."); return; }
     setEmailErr(""); setSubmitting(true);
     try {
-      await fetch("https://hook.make.com/YOUR_WEBHOOK_ID", {
+      await fetch("https://hook.us2.make.com/b8nnnfbkmxales6qfvh1rplsqgljcb3o", {
         method:"POST", headers:{"Content-Type":"application/json"},
         body: JSON.stringify({ email, source:"calorie-calculator", list:"awlist7108441" }),
       });
